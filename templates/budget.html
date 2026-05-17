@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Set Budget</h2>
+
+<form method="POST">
+
+    <input type="number" step="0.01" name="limit"
+           value="{{ budget.limit if budget else '' }}"
+           placeholder="Budget Amount">
+
+    <button type="submit">Save Budget</button>
+
+</form>
+
+{% endblock %}

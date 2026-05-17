@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<div class="summary">
+    <p><strong>Total Expenses:</strong> ₹{{ total }}</p>
+    <p><strong>Budget:</strong> ₹{{ budget }}</p>
+    <p><strong>Remaining:</strong> ₹{{ remaining }}</p>
+</div>
+
+<h3>Expense Chart</h3>
+
+<img src="{{ url_for('static', filename='charts/category_chart.png') }}" width="400">
+
+<h3>Expenses</h3>
+
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Amount</th>
+        <th>Category</th>
+        <th>Date</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for exp in expenses %}
+    <tr>
+        <td>{{ exp.title }}</td>
+        <td>₹{{ exp.amount }}</td>
+        <td>{{ exp.category }}</td>
+        <td>{{ exp.date.strftime('%Y-%m-%d') }}</td>
+        <td>
+            <a href="/edit/{{ exp.id }}">Edit</a>
+            <a href="/delete/{{ exp.id }}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

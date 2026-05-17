@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Monthly Report</h2>
+
+<table>
+    <tr>
+        <th>Month</th>
+        <th>Total Spending</th>
+    </tr>
+
+    {% for month, total in monthly_total.items() %}
+    <tr>
+        <td>{{ month }}</td>
+        <td>₹{{ total }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock %}
